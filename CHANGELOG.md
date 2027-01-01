@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (2026-12-31)
+## 0.1.0 (2027-01-01)
 
 The first version. It saves the history of GitHub Actions and shows what was recorded. It gives no advice yet.
 

@@ -63,7 +63,7 @@ What was checked
 runnerlab report --all shows every day, every hour and every job.
 
 All values are counted from GitHub's record, nothing is predicted. Minutes are
-rounded to full minutes. Runner Lab 0.1.0 of 31 December 2026 saves the history
+rounded to full minutes. Runner Lab 0.1.0 of 1 January 2027 saves the history
 and shows what happened. It gives no advice yet: later versions read what this
 one saves, and calculate from it how many servers you need. So import
 regularly, best every day.
