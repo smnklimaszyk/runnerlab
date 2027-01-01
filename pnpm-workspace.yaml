@@ -1,0 +1,6 @@
+# A new version of a package is used after 7 days at the earliest: most malicious releases are found sooner.
+minimumReleaseAge: 10080
+# No package runs a script while it is installed. esbuild works without its script.
+allowBuilds:
+  esbuild: false
+engineStrict: true

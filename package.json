@@ -1,0 +1,56 @@
+{
+  "name": "runnerlab",
+  "version": "0.1.0",
+  "description": "Keeps the GitHub Actions history of your repositories and shows how long pull requests take and how long jobs wait",
+  "keywords": [
+    "github-actions",
+    "ci",
+    "self-hosted-runners",
+    "runner",
+    "capacity-planning"
+  ],
+  "homepage": "https://github.com/smnklimaszyk/runnerlab#readme",
+  "bugs": "https://github.com/smnklimaszyk/runnerlab/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smnklimaszyk/runnerlab.git"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "runnerlab": "dist/runnerlab.js"
+  },
+  "files": [
+    "dist/runnerlab.js",
+    "THIRD-PARTY-LICENSES.txt",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "docs:write": "node scripts/docs.ts",
+    "docs:check": "node scripts/docs.ts --check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "oxlint --deny-warnings",
+    "prepack": "node scripts/build.ts",
+    "test": "vitest run",
+    "test:package": "node test/package.ts",
+    "types": "tsc -p . && tsc -p src/core"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "fast-check": "5.0.1",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

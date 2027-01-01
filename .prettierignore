@@ -1,0 +1,4 @@
+dist
+pnpm-lock.yaml
+# approved design documents stay as they were approved
+docs/superpowers
