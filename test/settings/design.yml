@@ -1,0 +1,58 @@
+# Contains prices. Do not commit it to a public repository.
+version: 1
+timeZone: Europe/Berlin
+repositories:
+  - name: acme/shop
+    target: 30 min
+    doneWhen: [test, lint] # jobs that must be green before merging
+  - name: acme/api
+    target: 30 min
+    # doneWhen: [ci]                           guessed, delete the # if this is right
+pools:
+  - name: linux
+    kind: fixed # paid all day, also a cluster that keeps its size | on-demand | vendor | github (its larger runners)
+    labels: [self-hosted, linux, x64] # or group: <runner group>
+    servers: [{ from: 2026-06-01, count: 4 }] # since when with these slots; only later days are used. Without `from`: longer than the saved history
+    slotsPerServer: 8 # slots of two sizes: `slots`, see below
+    threads: 32
+    memoryGb: 128
+    price: { month: 120, setup: 0, monthsKept: 24 } # without VAT
+    sharedWithOthers: no # do repositories that are not listed here use these runners? no | yes: no advice until they are listed too | unknown: never fewer servers than today, below ten slots usually no advice
+    selfHostedOnly: [] # jobs that must stay on your servers, for example [deploy]; [] = none
+    runnerNames: { ci-1: ['ci-1-*'], ci-2: ['ci-2-*'], ci-3: ['ci-3-*'], ci-4: ['ci-4-*'] } # which runner is on which server
+  - name: cloud
+    kind: on-demand # paid from start to removal
+    labels: [acme-cloud]
+    maximum: 20 # jobs at once (Actions Runner Controller: maxRunners), or none
+    minIdle: 0 # ready in advance (minRunners), or { count: 5, days: Mon-Fri, from: "08:00", to: "18:00" }
+    startupTime: measured # or 45 s
+    idleTimeout: none # none = a new runner for every job
+    slotsPerServer: 1 # used only for the price
+    threads: 4
+    memoryGb: 16
+    price: { hour: 0.136, step: second, spot: false }
+    upkeepPerMonth: 40
+compare: # setups that do not exist yet
+  - {
+      name: new server,
+      kind: fixed,
+      replaces: [{ label: ubuntu-latest, workflows: [ci.yml] }],
+      threads: 32,
+      memoryGb: 128,
+      price: { month: 180, setup: 0, monthsKept: 24 },
+    }
+  - {
+      name: vendor X,
+      kind: vendor,
+      replaces: [{ pool: linux }],
+      maximum: 100,
+      startupTime: 15 s,
+      threads: 4,
+      memoryGb: 16,
+      price: { minute: 0.005 USD, step: minute },
+    }
+hosted: { plan: team, allowance: 18 USD } # per month, the part these repositories can use
+priority: [] # only with a scheduler of your own: [{ mergeQueue: true }, { workflow: release.yml }]
+upkeepPerMonth: 120 # what the work on your servers costs you; unknown = the report says so
+migrationCost: unknown
+currency: { code: EUR, perUsd: 0.93, date: 2026-12-26 }
